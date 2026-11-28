@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 装饰艺术：深夜蓝底 + 金线，零圆角 -->
+    <style name="DecoTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#1a1a2e</item>
+        <item name="android:colorPrimary">#1a1a2e</item>
+        <item name="android:colorPrimaryDark">#1a1a2e</item>
+        <item name="android:colorAccent">#d4af37</item>
+        <item name="android:textColorPrimary">#f5f5dc</item>
+        <item name="android:textColorSecondary">#b8f5f5dc</item>
+        <item name="android:statusBarColor">#1a1a2e</item>
+        <item name="android:navigationBarColor">#1a1a2e</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorEdgeEffect">#d4af37</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:alertDialogTheme">@style/DecoDialog</item>
+    </style>
+
+    <style name="DecoDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#d4af37</item>
+        <item name="android:windowBackground">@drawable/deco_dialog_bg</item>
+    </style>
+</resources>

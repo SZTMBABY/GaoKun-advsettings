@@ -1,0 +1,21 @@
+# 构建产物
+build/
+dist/
+out/
+*.apk
+*.apks
+
+# 内置的 KSU 模块包（另行发布，不随本仓库分发）
+assets/eta_advsettings.zip
+
+# 签名材料（永远不要提交）
+*.jks
+*.keystore
+*.p12
+*.bks
+
+# 本机配置与日志
+local.properties
+.gradle/
+*.log
+.env
