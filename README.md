@@ -44,7 +44,7 @@ KEYSTORE=ksign.jks KS_ALIAS=release KS_PASS=****** \
 
 签名口令只通过 `KS_PASS` 环境变量传入（apksigner 的 `env:` 方式），不会出现在命令行与仓库中；keystore 与构建产物均已在 `.gitignore` 中排除。
 
-`assets/eta_advsettings.zip` 是可选的「内置 KSU 模块」包，不属于本仓库内容；缺失时构建仍可完成，只是 App 内「模块」页没有可安装的包。
+`assets/eta_advsettings.zip` 是配套的 KSU 模块包（模块 id `eta_advsettings` 1.3），App 的「模块」页可直接安装它。它由 [GaoKun-advsettings-module](https://github.com/SZTMBABY/GaoKun-advsettings-module) 构建产出，**含 GPL-2.0 派生组件**（`gk3pend` 派生自 vahiru/gaokun-android，该文件头部声明 GPL-2.0；`solver.h` 版权归 Detach2233），随 APK 以独立 zip 形式聚合分发，完整对应源码在该模块仓库。缺失时构建仍可完成，只是「模块」页没有可安装的包。
 
 ## 目录结构
 
@@ -52,7 +52,7 @@ KEYSTORE=ksign.jks KS_ALIAS=release KS_PASS=****** \
 AndroidManifest.xml      应用清单（含 LSPosed 模块元数据与作用域声明）
 build.sh                 aapt2 → javac → d8 → 打包 → 对齐 → 签名
 res/                     资源：字符串、样式、图标、对话框底
-assets/                  xposed_init 入口、Cinzel 字体
+assets/                  xposed_init 入口、Cinzel 字体、内置 KSU 模块包
 src/com/eta/advsettings/
   MainActivity            卡片主页
   PenSettingsActivity     触控笔详情
