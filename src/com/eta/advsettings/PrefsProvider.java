@@ -5,10 +5,13 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
+import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Process;
 import android.provider.Settings;
 import android.util.Log;
 
@@ -20,6 +23,28 @@ public class PrefsProvider extends ContentProvider {
     public static final String AUTH = "com.eta.advsettings.prefs";
     private static final String TAG = "PenBatteryPrefs";
 
+    /** root 与 shell 身份：便于脚本（含 adb/root shell）读写设置。 */
+    private static final int UID_ROOT = 0;
+    private static final int UID_SHELL = 2000;
+
+    /**
+     * 只放行自身、系统「设置」进程（LSPosed 注入后在同一进程内调用）以及 root/shell。
+     *
+     * Provider 必须 exported 才能让「设置」跨进程读写；但系统应用签名与本应用不同，
+     * 无法用 signature 级权限区分，因此按调用方 UID 反查包名做白名单。
+     */
+    private static boolean isTrustedCaller(Context c) {
+        int uid = Binder.getCallingUid();
+        if (uid == Process.myUid() || uid == UID_ROOT || uid == UID_SHELL) return true;
+        PackageManager pm = c.getPackageManager();
+        String[] pkgs = pm.getPackagesForUid(uid);
+        if (pkgs == null) return false;
+        for (String p : pkgs) {
+            if ("com.android.settings".equals(p) || c.getPackageName().equals(p)) return true;
+        }
+        return false;
+    }
+
     @Override
     public boolean onCreate() {
         return true;
@@ -29,6 +54,10 @@ public class PrefsProvider extends ContentProvider {
     public Bundle call(String method, String key, Bundle extras) {
         Context c = getContext();
         if (c == null) return null;
+        if (!isTrustedCaller(c)) {
+            Log.w(TAG, "reject caller uid=" + Binder.getCallingUid() + " method=" + method);
+            throw new SecurityException("caller not allowed");
+        }
         SharedPreferences sp = c.getSharedPreferences(PencilService.PREFS, Context.MODE_PRIVATE);
 
         if ("get".equals(method)) {
